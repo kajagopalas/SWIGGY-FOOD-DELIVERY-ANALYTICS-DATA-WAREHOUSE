@@ -62,7 +62,7 @@ Both `Swiggy_Staging` and `Swiggy` contain 14 tables covering order execution, b
 | `Dim_Vehicle_Type` | Sub-Dimension | **Attributes:** Vehicle model name, fuel category, max speed (km/h), and per-km allowance (INR). **Purpose:** Fleet cost/allowance modeling, speed vs. delivery-time correlation, and fuel-type breakdowns. |
 | `Dim_Date` | Dimension | **Attributes:** Full date, day of week, weekend indicator, month, quarter, year, and festival/event flag. **Purpose:** Time-series trends, weekday vs. weekend patterns, seasonality, and festival/event spikes. |
 | `Dim_Payment_Method` | Dimension | **Attributes:** Payment method name, category, provider type, and gateway fee %. **Purpose:** Payment mix, gateway fee cost analysis, and provider/method reliability or preference. |
-```[cite: 3, 4]
+
 
 4. Automated ETL Pipeline & Operational Reliability
 Staging ingestion and warehouse synchronization are automated using SQL Server Agent jobs across Swiggy_Staging and Swiggy.
