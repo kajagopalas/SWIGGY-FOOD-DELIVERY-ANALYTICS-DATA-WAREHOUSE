@@ -1,0 +1,99 @@
+## SWIGGY-FOOD-DELIVERY-ANALYTICS-DATA-WAREHOUSE
+
+## 1. Project Overview
+This project implements an end-to-end SQL Server data warehousing, scheduled ETL orchestration, and business intelligence analytics solution simulating real-world food delivery operations. Designed for senior/mid-level Data Analyst, BI Developer, and SQL Developer expectations (4+ years of experience), it covers staging-to-production data movement, snowflake schema trade-offs, operational reliability, unit economics, and data-quality auditing.
+## Database Engine:
+Microsoft SQL Server (SQL Server 2022 Developer Edition / SSMS)
+## Warehouse Architecture:
+Two-tier Snowflake Schema across Swiggy_Staging (14 _Stg tables) and Swiggy (14 Prod tables)
+## Source Datasets:
+14 structured CSV files (Fact_Orders.csv, Fact_Order_Items.csv, and 12 dimension files)
+## ETL Orchestration:
+SQL Server Agent jobs scheduled every 4 hours with staging deletion, BULK INSERT, and idempotent MERGE upserts
+## Analytics & BI Layer:
+120 progressive SQL queries (Tiers 1–4), schema-bound/indexed views, parameterized stored procedures, and DML triggers
+## Target Experience Level:
+Data Analyst, BI Developer, and T-SQL / Data Warehouse Engineer (4+ Years Experience)
+
+## 2. Architecture & Data Models
+The diagrams below present the end-to-end ETL pipeline first, followed by the production Snowflake schema ERD and the staging Snowflake schema ERD with exact column types, lengths, and precisions.
+## 2.1 End-to-End ETL Pipeline Architecture:
+ 
+Figure 1: 5-stage automated data pipeline from source CSV files through SQL Server Agent, Swiggy_Staging, and MERGE upserts into Swiggy.
+## 2.2 Production Snowflake Relationship Model (ERD):
+ 
+Figure 2: Production Snowflake ERD showing Fact_Orders and Fact_Order_Items connected to normalized core dimensions and sub-dimensions.
+## 2.3 Staging Snowflake Relationship Model (ERD):
+ 
+Figure 3: Swiggy_Staging schema ERD detailing all 14 _Stg tables with exact SQL column data types, lengths, and precisions.
+Architectural Trade-Offs (Snowflake vs. Flat Star Schema)
+•	Normalization & Maintainability: Separating sub-dimensions (such as Dim_City from Dim_Zone, Dim_Membership from Dim_Customer, Dim_Vehicle_Type from Dim_Delivery_Partner, and Dim_Cuisine / Dim_Category from Dim_Restaurant and Dim_Menu_Item) prevents redundant attribute storage and reduces update anomalies when commission rates, per-km allowances, or loyalty tiers change.
+•	Query & Indexing Balance: Multi-tier joins introduce extra join paths during ad-hoc queries, which is addressed through primary/foreign key indexing, reusable reporting views, and schema-bound indexed views on frequently queried aggregations.
+3. Schema & Warehouse Design (14 Tables)
+Both Swiggy_Staging and Swiggy contain 14 tables covering order execution, basket line items, customers, restaurants, delivery partners, payment methods, and calendar dates.
+Table Name (Prod / _Stg)	Tier / Role	Key Attributes & Analytical Purpose
+Fact_Orders	Fact Table	Order status, timestamps, distance (km), prep & total delivery mins, gross food amount, delivery fee, packaging charge, discount, GST, tip, net order amount, customer rating
+Fact_Order_Items	Fact Table	Line-item order detail linking Order_ID and Menu_Item_Id with quantity, unit price, item total amount, and customization notes
+Dim_Customer	Core Dimension	Customer profile, email, phone, signup date, linked to Zone_Id and Membership_ID
+Dim_Membership	Sub-Dimension	Membership tier name, subscription fee, extra discount %, and free delivery limit
+Dim_Zone	Sub-Dimension	Delivery zone name, pincode, high-demand zone flag, linked to City_Id
+Dim_City	Sub-Dimension	City name, state, and geographic region
+Dim_Restaurant	Core Dimension	Restaurant name, rating, cost for two, pure-veg flag, commission %, linked to Zone_Id and Cuisine_ID
+Dim_Cuisine	Sub-Dimension	Cuisine name, veg-friendly flag, and benchmark average prep time (minutes)
+Dim_Menu_Item	Core Dimension	Menu item name, veg indicator, base price, linked to Restaurant_ID and Category_ID
+Dim_Category	Sub-Dimension	Category name and preferred meal slot
+Dim_Delivery_Partner	Core Dimension	Partner name, rating, joining date, active status, linked to Zone_Id and Vehicle_Type_ID
+Dim_Vehicle_Type	Sub-Dimension	Vehicle model name, fuel category, max speed (km/h), and per-km allowance (INR)
+Dim_Date	Dimension	Full date, day of week, weekend indicator, month, quarter, year, and festival/event flag
+Dim_Payment_Method	Dimension	Payment method name, category, provider type, and gateway fee %
+4. Automated ETL Pipeline & Operational Reliability
+Staging ingestion and warehouse synchronization are automated using SQL Server Agent jobs across Swiggy_Staging and Swiggy.
+•	Stage 1 — Source CSV Files: 14 CSV files (12 dimension datasets and 2 fact datasets) serve as the source feed.
+•	Stage 2 — Scheduled Agent Job ('Staging Deletion & Loading Data in Staging & Again Merging into Prod from staging'): Configured as a recurring daily job running every 4 hours (12:00 AM to 11:59 PM) with sequential execution steps:
+•	Step 1 (Staging_Deletion): Executes EXEC [dbo].[Staging_Deletion] in Swiggy_Staging to clear existing staging rows.
+•	Step 2 (Staging_Load): Executes EXEC [dbo].[Staging_Load] to bulk-load CSV data into the 14 _Stg tables.
+•	Step 3 (Triggering Staging_To_Prod): Calls EXEC msdb.dbo.sp_start_job @job_name = 'Staging_To_Prod' to trigger the production merge workflow.
+•	Stage 3 & 4 — Idempotent MERGE Synchronization (MergingStg_Prod): Validates staging counts (EXEC Staging_Records) and runs ordered T-SQL MERGE statements—updating matched rows (WHEN MATCHED) and inserting new rows (WHEN NOT MATCHED BY TARGET) while preserving referential integrity.
+•	Stage 5 — Production Verification: Populates Swiggy production tables and validates row counts using EXEC Prod_Records.
+Operational & Reliability Guardrails
+• Service Account Permissions: BULK INSERT runs under the SQL Server / Agent account context (such as SQLAgent$SQLDEV) and requires Read & Execute access to the source CSV folder.
+• Database Option Tuning: Auto Close is set to False on Swiggy to avoid repeated database close/reopen overhead across scheduled jobs and queries.
+• Idempotency & Data Quality Audits: MERGE upserts support repeatable loads, while reconciliation and orphan-key audit queries verify financial math and relational integrity.
+
+5. SQL Analytics, Views, Procedures & Triggers
+5.1 Progressive Analytical Query Suite (120 Queries — Tiers 1 to 4)
+•	Tier 1 — Basic (Q001–Q030): Filtering, aggregations, NULL/blank checks, top-N rankings, and core INNER JOIN queries.
+•	Tier 2 — Intermediate (Q031–Q060): Snowflake multi-table joins, CASE WHEN conditional pivots, delivery speed/distance tiers, meal-period hour bucketing, and anti-join orphan checks.
+•	Tier 3 — Upper-Intermediate (Q061–Q090): Window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, NTILE, PERCENT_RANK), cumulative running totals, 3-day/5-day moving averages, Pareto 80/20 concentration, and repeat-order analysis.
+•	Tier 4 — Advanced & Production Audits (Q091–Q120): Financial formula audits, line-item math reconciliation, foreign-key orphan audits, status-vs-rating anomaly checks, unit economics & contribution margin, discount burn ROI, composite delivery partner SLA scoring, RFM segmentation, and bottleneck analysis.
+5.2 Views, Stored Procedures & DML Triggers
+•	vw_Order_Profit: Calculates order-level commission earned, rider cost, and net profit across order, date, city, and restaurant attributes.
+•	vw_Delivery_Delay: Tracks kitchen prep variance against benchmark prep times and rider travel duration.
+•	vw_Customer_Value & Agg_Fact_Orders_SCHEMABINDING_VW: Schema-bound views—including unique clustered index UCI_CI_CN_TN on vw_Customer_Value—supporting customer value metrics and daily customer rollups.
+•	Parameterized Stored Procedures: Includes Sp_vw_Customer_Value, SP_vw_Delivery_Delay, and SP_vw_Order_Profit for filtered metric lookup.
+•	DML Audit Triggers on dbo.Fact_Orders: AFTER INSERT, AFTER UPDATE, and AFTER DELETE triggers using SET NOCOUNT ON to log data modifications.
+6. Repository Structure & Getting Started
+Swiggy-Food-Delivery-Analytics/
+├── Docs/
+│   ├── Production ERD_2.png
+│   ├── Staging ERD_2.png
+│   ├── Swiggy_ETL_Pipeline_Staging_And_Prod_Tables_2.png
+│   ├── Staging Deletion and Loading Data in Staging and Again Merging into Prod from staging.docx
+│   └── SSMS TS.docx
+├── Queries/
+│   └── SWIGGY FOOD DELIVERY ANALYTICS.txt
+├── Views/
+│   └── Views.txt
+├── Stored_Procedures/
+│   └── Stored Procedures.txt
+├── Triggers/
+│   └── Triggers_On_Fact_Orders (Insert,Update,Delete).txt
+└── Swiggy_Food_Delivery_Analytics_README.docx
+
+Setup & Execution Steps
+•	1. Provision Databases & Settings: Create Swiggy_Staging and Swiggy in SQL Server, configure folder permissions for the SQL Server Agent account, and set Auto Close to False.
+•	2. Deploy Schema & Objects: Create the 14 staging and 14 production tables, then deploy scripts from Views/, Stored_Procedures/, and Triggers/.
+•	3. Run ETL & Validate: Execute the SQL Server Agent schedule/job to delete staging, BULK INSERT CSVs, and MERGE into Swiggy.
+•	4. Run Analytical & Audit Queries: Execute queries in SWIGGY FOOD DELIVERY ANALYTICS.txt across Tiers 1–4 for reporting, unit economics, and data-quality checks.
+Quick Troubleshooting (SSMS TS.docx)
+•	Error 26 (Server/Instance Not Found): Confirm SQL Server and SQL Server Agent services are running in services.msc and that TCP/IP is enabled in SQL Server Configuration Manager.
