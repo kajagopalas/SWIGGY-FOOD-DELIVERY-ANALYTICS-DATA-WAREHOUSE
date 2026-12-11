@@ -43,22 +43,28 @@ Separating sub-dimensions (such as Dim_City from Dim_Zone, Dim_Membership from D
 Multi-tier joins introduce extra join paths during ad-hoc queries, which is addressed through primary/foreign key indexing, reusable reporting views, and schema-bound indexed views on frequently queried aggregations.
 
 ## 3. Schema & Warehouse Design (14 Tables)
-Both Swiggy_Staging and Swiggy contain 14 tables covering order execution, basket line items, customers, restaurants, delivery partners, payment methods, and calendar dates.
-Table Name (Prod / _Stg)	Tier / Role	Key Attributes & Analytical Purpose
-Fact_Orders	Fact Table	Order status, timestamps, distance (km), prep & total delivery mins, gross food amount, delivery fee, packaging charge, discount, GST, tip, net order amount, customer rating
-Fact_Order_Items	Fact Table	Line-item order detail linking Order_ID and Menu_Item_Id with quantity, unit price, item total amount, and customization notes
-Dim_Customer	Core Dimension	Customer profile, email, phone, signup date, linked to Zone_Id and Membership_ID
-Dim_Membership	Sub-Dimension	Membership tier name, subscription fee, extra discount %, and free delivery limit
-Dim_Zone	Sub-Dimension	Delivery zone name, pincode, high-demand zone flag, linked to City_Id
-Dim_City	Sub-Dimension	City name, state, and geographic region
-Dim_Restaurant	Core Dimension	Restaurant name, rating, cost for two, pure-veg flag, commission %, linked to Zone_Id and Cuisine_ID
-Dim_Cuisine	Sub-Dimension	Cuisine name, veg-friendly flag, and benchmark average prep time (minutes)
-Dim_Menu_Item	Core Dimension	Menu item name, veg indicator, base price, linked to Restaurant_ID and Category_ID
-Dim_Category	Sub-Dimension	Category name and preferred meal slot
-Dim_Delivery_Partner	Core Dimension	Partner name, rating, joining date, active status, linked to Zone_Id and Vehicle_Type_ID
-Dim_Vehicle_Type	Sub-Dimension	Vehicle model name, fuel category, max speed (km/h), and per-km allowance (INR)
-Dim_Date	Dimension	Full date, day of week, weekend indicator, month, quarter, year, and festival/event flag
-Dim_Payment_Method	Dimension	Payment method name, category, provider type, and gateway fee %
+
+Both `Swiggy_Staging` and `Swiggy` contain 14 tables covering order execution, basket line items, customers, restaurants, delivery partners, payment methods, and calendar dates.
+
+| Table Name (Prod / _Stg) | Tier / Role | Key Attributes & Analytical Purpose |
+|:--|:--|:--|
+| `Fact_Orders` | Fact Table | **Attributes:** Order status, timestamps, distance (km), prep & total delivery mins, gross food amount, delivery fee, packaging charge, discount, GST, tip, net order amount, customer rating. **Purpose:** Core grain for order volume, delivery SLA/turnaround times, revenue/unit economics, discounts, and ratings analysis. |
+| `Fact_Order_Items` | Fact Table | **Attributes:** Line-item order detail linking `Order_ID` and `Menu_Item_Id` with quantity, unit price, item total amount, and customization notes. **Purpose:** Basket composition, item-level sales mix, attachment rates, and customization trends. |
+| `Dim_Customer` | Core Dimension | **Attributes:** Customer profile, email, phone, signup date, linked to `Zone_Id` and `Membership_ID`. **Purpose:** Customer cohort/tenure slicing, retention analysis, and demographic/location grouping. |
+| `Dim_Membership` | Sub-Dimension | **Attributes:** Membership tier name, subscription fee, extra discount %, and free delivery limit. **Purpose:** Evaluating subscriber vs. non-subscriber behavior, fee realization, and discount impact. |
+| `Dim_Zone` | Sub-Dimension | **Attributes:** Delivery zone name, pincode, high-demand zone flag, linked to `City_Id`. **Purpose:** Micro-market performance, surge/high-demand zone comparisons, and hyperlocal delivery efficiency. |
+| `Dim_City` | Sub-Dimension | **Attributes:** City name, state, and geographic region. **Purpose:** Regional, state, and city-level rollups across orders, revenue, and supply. |
+| `Dim_Restaurant` | Core Dimension | **Attributes:** Restaurant name, rating, cost for two, pure-veg flag, commission %, linked to `Zone_Id` and `Cuisine_ID`. **Purpose:** Merchant performance, commission revenue tracking, pure-veg vs. non-veg mix, and price-tier analysis. |
+| `Dim_Cuisine` | Sub-Dimension | **Attributes:** Cuisine name, veg-friendly flag, and benchmark average prep time (minutes). **Purpose:** Cuisine popularity, veg-friendly filtering, and actual vs. benchmark kitchen prep-time variance. |
+| `Dim_Menu_Item` | Core Dimension | **Attributes:** Menu item name, veg indicator, base price, linked to `Restaurant_ID` and `Category_ID`. **Purpose:** Item-level pricing, veg/non-veg dish performance, and menu catalog analysis. |
+| `Dim_Category` | Sub-Dimension | **Attributes:** Category name and preferred meal slot. **Purpose:** Meal-slot (breakfast, lunch, dinner, late-night) and dish-category breakdowns. |
+| `Dim_Delivery_Partner` | Core Dimension | **Attributes:** Partner name, rating, joining date, active status, linked to `Zone_Id` and `Vehicle_Type_ID`. **Purpose:** Fleet availability, rider tenure/rating cohorts, and active vs. inactive partner tracking. |
+| `Dim_Vehicle_Type` | Sub-Dimension | **Attributes:** Vehicle model name, fuel category, max speed (km/h), and per-km allowance (INR). **Purpose:** Fleet cost/allowance modeling, speed vs. delivery-time correlation, and fuel-type breakdowns. |
+| `Dim_Date` | Dimension | **Attributes:** Full date, day of week, weekend indicator, month, quarter, year, and festival/event flag. **Purpose:** Time-series trends, weekday vs. weekend patterns, seasonality, and festival/event spikes. |
+| `Dim_Payment_Method` | Dimension | **Attributes:** Payment method name, category, provider type, and gateway fee %. **Purpose:** Payment mix, gateway fee cost analysis, and provider/method reliability or preference. |
+```[cite: 3, 4]
+
+If you already have specific analytical purposes written down for any of these 14 tables in your notes or requirements doc, share them and I'll swap them straight in.
 4. Automated ETL Pipeline & Operational Reliability
 Staging ingestion and warehouse synchronization are automated using SQL Server Agent jobs across Swiggy_Staging and Swiggy.
 •	Stage 1 — Source CSV Files: 14 CSV files (12 dimension datasets and 2 fact datasets) serve as the source feed.
