@@ -22,13 +22,19 @@ The diagrams below present the end-to-end ETL pipeline first, followed by the pr
   <img src="End-to-End%20ETL%20Pipeline%20Architecture.png" alt="End-to-End ETL Pipeline Architecture" width="900" />
 </a>
  
-Figure 1: 5-stage automated data pipeline from source CSV files through SQL Server Agent, Swiggy_Staging, and MERGE upserts into Swiggy.
+5-stage automated data pipeline from source CSV files through SQL Server Agent, Swiggy_Staging, and MERGE upserts into Swiggy.
 ## 2.2 Production Snowflake Relationship Model (ERD):
- 
-Figure 2: Production Snowflake ERD showing Fact_Orders and Fact_Order_Items connected to normalized core dimensions and sub-dimensions.
+<a href="Production%20Snowflake%20Relationship%20Model%20%28ERD%29.png">
+  <img src="Production%20Snowflake%20Relationship%20Model%20%28ERD%29.png" alt="Production Snowflake Relationship Model ERD" width="900" />
+</a>
+
+ Production Snowflake ERD showing Fact_Orders and Fact_Order_Items connected to normalized core dimensions and sub-dimensions.
 ## 2.3 Staging Snowflake Relationship Model (ERD):
+<a href="Staging%20Snowflake%20Relationship%20Model%20%28ERD%29.png">
+  <img src="Staging%20Snowflake%20Relationship%20Model%20%28ERD%29.png" alt="Staging Snowflake Relationship Model ERD" width="900" />
+</a>
  
-Figure 3: Swiggy_Staging schema ERD detailing all 14 _Stg tables with exact SQL column data types, lengths, and precisions.
+Swiggy_Staging schema ERD detailing all 14 _Stg tables with exact SQL column data types, lengths, and precisions.
 Architectural Trade-Offs (Snowflake vs. Flat Star Schema)
 •	Normalization & Maintainability: Separating sub-dimensions (such as Dim_City from Dim_Zone, Dim_Membership from Dim_Customer, Dim_Vehicle_Type from Dim_Delivery_Partner, and Dim_Cuisine / Dim_Category from Dim_Restaurant and Dim_Menu_Item) prevents redundant attribute storage and reduces update anomalies when commission rates, per-km allowances, or loyalty tiers change.
 •	Query & Indexing Balance: Multi-tier joins introduce extra join paths during ad-hoc queries, which is addressed through primary/foreign key indexing, reusable reporting views, and schema-bound indexed views on frequently queried aggregations.
