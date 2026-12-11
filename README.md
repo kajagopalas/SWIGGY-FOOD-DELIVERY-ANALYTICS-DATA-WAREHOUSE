@@ -35,10 +35,14 @@ The diagrams below present the end-to-end ETL pipeline first, followed by the pr
 </a>
  
 Swiggy_Staging schema ERD detailing all 14 _Stg tables with exact SQL column data types, lengths, and precisions.
-Architectural Trade-Offs (Snowflake vs. Flat Star Schema)
-•	Normalization & Maintainability: Separating sub-dimensions (such as Dim_City from Dim_Zone, Dim_Membership from Dim_Customer, Dim_Vehicle_Type from Dim_Delivery_Partner, and Dim_Cuisine / Dim_Category from Dim_Restaurant and Dim_Menu_Item) prevents redundant attribute storage and reduces update anomalies when commission rates, per-km allowances, or loyalty tiers change.
-•	Query & Indexing Balance: Multi-tier joins introduce extra join paths during ad-hoc queries, which is addressed through primary/foreign key indexing, reusable reporting views, and schema-bound indexed views on frequently queried aggregations.
-3. Schema & Warehouse Design (14 Tables)
+
+## Architectural Trade-Offs (Snowflake vs. Flat Star Schema):
+## •	Normalization & Maintainability: 
+Separating sub-dimensions (such as Dim_City from Dim_Zone, Dim_Membership from Dim_Customer, Dim_Vehicle_Type from Dim_Delivery_Partner, and Dim_Cuisine / Dim_Category from Dim_Restaurant and Dim_Menu_Item) prevents redundant attribute storage and reduces update anomalies when commission rates, per-km allowances, or loyalty tiers change.
+## •	Query & Indexing Balance: 
+Multi-tier joins introduce extra join paths during ad-hoc queries, which is addressed through primary/foreign key indexing, reusable reporting views, and schema-bound indexed views on frequently queried aggregations.
+
+## 3. Schema & Warehouse Design (14 Tables)
 Both Swiggy_Staging and Swiggy contain 14 tables covering order execution, basket line items, customers, restaurants, delivery partners, payment methods, and calendar dates.
 Table Name (Prod / _Stg)	Tier / Role	Key Attributes & Analytical Purpose
 Fact_Orders	Fact Table	Order status, timestamps, distance (km), prep & total delivery mins, gross food amount, delivery fee, packaging charge, discount, GST, tip, net order amount, customer rating
