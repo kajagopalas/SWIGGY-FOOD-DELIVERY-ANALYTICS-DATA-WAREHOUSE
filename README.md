@@ -85,7 +85,7 @@ Populates Swiggy production tables and validates row counts using EXEC Prod_Reco
 **•** Database Option Tuning: Auto Close is set to False on Swiggy to avoid repeated database close/reopen overhead across scheduled jobs and queries.
 **•** Idempotency & Data Quality Audits: MERGE upserts support repeatable loads, while reconciliation and orphan-key audit queries verify financial math and relational integrity.
 
-**5. SQL Analytics, Views, Procedures & Triggers**
+## 5. SQL Analytics, Views, Procedures & Triggers
 **5.1 Progressive Analytical Query Suite (120 Queries — Tiers 1 to 4)**
 **•	Tier 1 — Basic (Q001–Q030):** Filtering, aggregations, NULL/blank checks, top-N rankings, and core INNER JOIN queries.
 **•	Tier 2 — Intermediate (Q031–Q060):** Snowflake multi-table joins, CASE WHEN conditional pivots, delivery speed/distance tiers, meal-period hour bucketing, and anti-join orphan checks.
@@ -97,7 +97,7 @@ Populates Swiggy production tables and validates row counts using EXEC Prod_Reco
 **•	vw_Customer_Value & Agg_Fact_Orders_SCHEMABINDING_VW:** Schema-bound views—including unique clustered index UCI_CI_CN_TN on vw_Customer_Value—supporting customer value metrics and daily customer rollups.
 **•	Parameterized Stored Procedures:** Includes Sp_vw_Customer_Value, SP_vw_Delivery_Delay, and SP_vw_Order_Profit for filtered metric lookup.
 **•	DML Audit Triggers on dbo.Fact_Orders:** AFTER INSERT, AFTER UPDATE, and AFTER DELETE triggers using SET NOCOUNT ON to log data modifications.
-**6. Repository Structure & Getting Started**
+## 6. Repository Structure & Getting Started**
 Swiggy-Food-Delivery-Analytics/
 ├── Docs/
 │   ├── Production ERD_2.png
