@@ -64,7 +64,6 @@ Both `Swiggy_Staging` and `Swiggy` contain 14 tables covering order execution, b
 | `Dim_Payment_Method` | Dimension | **Attributes:** Payment method name, category, provider type, and gateway fee %. **Purpose:** Payment mix, gateway fee cost analysis, and provider/method reliability or preference. |
 ```[cite: 3, 4]
 
-If you already have specific analytical purposes written down for any of these 14 tables in your notes or requirements doc, share them and I'll swap them straight in.
 4. Automated ETL Pipeline & Operational Reliability
 Staging ingestion and warehouse synchronization are automated using SQL Server Agent jobs across Swiggy_Staging and Swiggy.
 •	Stage 1 — Source CSV Files: 14 CSV files (12 dimension datasets and 2 fact datasets) serve as the source feed.
