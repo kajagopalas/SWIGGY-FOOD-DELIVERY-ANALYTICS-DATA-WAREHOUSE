@@ -18,6 +18,9 @@ Data Analyst, BI Developer, and T-SQL / Data Warehouse Engineer (4+ Years Experi
 ## 2. Architecture & Data Models
 The diagrams below present the end-to-end ETL pipeline first, followed by the production Snowflake schema ERD and the staging Snowflake schema ERD with exact column types, lengths, and precisions.
 ## 2.1 End-to-End ETL Pipeline Architecture:
+<a href="End-to-End%20ETL%20Pipeline%20Architecture.png">
+  <img src="End-to-End%20ETL%20Pipeline%20Architecture.png" alt="End-to-End ETL Pipeline Architecture" width="900" />
+</a>
  
 Figure 1: 5-stage automated data pipeline from source CSV files through SQL Server Agent, Swiggy_Staging, and MERGE upserts into Swiggy.
 ## 2.2 Production Snowflake Relationship Model (ERD):
