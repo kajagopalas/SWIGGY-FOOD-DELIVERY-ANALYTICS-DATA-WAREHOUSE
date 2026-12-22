@@ -94,17 +94,45 @@ Populates Swiggy production tables and validates row counts using EXEC Prod_Reco
   - Reconciliation and orphan-key audit queries verify financial math and relational integrity.
 
 ## 5. SQL Analytics, Views, Procedures & Triggers
-**5.1 Progressive Analytical Query Suite (120 Queries — Tiers 1 to 4)**
-**•	Tier 1 — Basic (Q001–Q030):** Filtering, aggregations, NULL/blank checks, top-N rankings, and core INNER JOIN queries.
-**•	Tier 2 — Intermediate (Q031–Q060):** Snowflake multi-table joins, CASE WHEN conditional pivots, delivery speed/distance tiers, meal-period hour bucketing, and anti-join orphan checks.
-**•	Tier 3 — Upper-Intermediate (Q061–Q090):** Window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, NTILE, PERCENT_RANK), cumulative running totals, 3-day/5-day moving averages, Pareto 80/20 concentration, and repeat-order analysis.
-**•	Tier 4 — Advanced & Production Audits (Q091–Q120):** Financial formula audits, line-item math reconciliation, foreign-key orphan audits, status-vs-rating anomaly checks, unit economics & contribution margin, discount burn ROI, composite delivery partner SLA scoring, RFM segmentation, and bottleneck analysis.
-**5.2 Views, Stored Procedures & DML Triggers**
-**•	vw_Order_Profit:** Calculates order-level commission earned, rider cost, and net profit across order, date, city, and restaurant attributes.
-**•	vw_Delivery_Delay:** Tracks kitchen prep variance against benchmark prep times and rider travel duration.
-**•	vw_Customer_Value & Agg_Fact_Orders_SCHEMABINDING_VW:** Schema-bound views—including unique clustered index UCI_CI_CN_TN on vw_Customer_Value—supporting customer value metrics and daily customer rollups.
-**•	Parameterized Stored Procedures:** Includes Sp_vw_Customer_Value, SP_vw_Delivery_Delay, and SP_vw_Order_Profit for filtered metric lookup.
-**•	DML Audit Triggers on dbo.Fact_Orders:** AFTER INSERT, AFTER UPDATE, and AFTER DELETE triggers using SET NOCOUNT ON to log data modifications.
+### 5.1 Progressive Analytical Query Suite (120 Queries — Tiers 1 to 4)
+
+- **Tier 1 — Basic (`Q001–Q030`)**
+  - Filtering, aggregations, and NULL/blank checks.
+  - Top-N rankings and core `INNER JOIN` queries.
+
+- **Tier 2 — Intermediate (`Q031–Q060`)**
+  - Snowflake multi-table joins and `CASE WHEN` conditional pivots.
+  - Delivery speed/distance tiers, meal-period hour bucketing, and anti-join orphan checks.
+
+- **Tier 3 — Upper-Intermediate (`Q061–Q090`)**
+  - Window functions (`ROW_NUMBER`, `RANK`, `DENSE_RANK`, `LAG`, `LEAD`, `NTILE`, `PERCENT_RANK`).
+  - Cumulative running totals, 3-day/5-day moving averages, Pareto 80/20 concentration, and repeat-order analysis.
+
+- **Tier 4 — Advanced & Production Audits (`Q091–Q120`)**
+  - Financial formula audits, line-item math reconciliation, foreign-key orphan audits, and status-vs-rating anomaly checks.
+  - Unit economics & contribution margin, discount burn ROI, composite delivery partner SLA scoring, RFM segmentation, and bottleneck analysis.
+
+### 5.2 Views, Stored Procedures & DML Triggers
+
+- **`vw_Order_Profit`**
+  - Calculates order-level commission earned, rider cost, and net profit.
+  - Spans order, date, city, and restaurant attributes.
+
+- **`vw_Delivery_Delay`**
+  - Tracks kitchen prep variance against benchmark prep times.
+  - Includes rider travel duration.
+
+- **`vw_Customer_Value` & `Agg_Fact_Orders_SCHEMABINDING_VW`**
+  - Schema-bound views supporting customer value metrics and daily customer rollups.
+  - Includes unique clustered index `UCI_CI_CN_TN` on `vw_Customer_Value`.
+
+- **Parameterized Stored Procedures**
+  - Includes `Sp_vw_Customer_Value`, `SP_vw_Delivery_Delay`, and `SP_vw_Order_Profit`.
+  - Supports filtered metric lookup.
+
+- **DML Audit Triggers on `dbo.Fact_Orders`**
+  - `AFTER INSERT`, `AFTER UPDATE`, and `AFTER DELETE` triggers.
+  - Uses `SET NOCOUNT ON` to log data modifications.
 ## 6. Repository Structure & Getting Started**
 Swiggy-Food-Delivery-Analytics/
 ├── Docs/
