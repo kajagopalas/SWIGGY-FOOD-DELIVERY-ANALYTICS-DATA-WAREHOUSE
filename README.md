@@ -134,22 +134,9 @@ Populates Swiggy production tables and validates row counts using EXEC Prod_Reco
   - `AFTER INSERT`, `AFTER UPDATE`, and `AFTER DELETE` triggers.
   - Uses `SET NOCOUNT ON` to log data modifications.
 ## 6. Repository Structure & Getting Started**
-Swiggy-Food-Delivery-Analytics/
-├── Docs/
-│   ├── Production ERD_2.png
-│   ├── Staging ERD_2.png
-│   ├── Swiggy_ETL_Pipeline_Staging_And_Prod_Tables_2.png
-│   ├── Staging Deletion and Loading Data in Staging and Again Merging into Prod from staging.docx
-│   └── SSMS TS.docx
-├── Queries/
-│   └── SWIGGY FOOD DELIVERY ANALYTICS.txt
-├── Views/
-│   └── Views.txt
-├── Stored_Procedures/
-│   └── Stored Procedures.txt
-├── Triggers/
-│   └── Triggers_On_Fact_Orders (Insert,Update,Delete).txt
-└── Swiggy_Food_Delivery_Analytics_README.docx
+<a href="Repository%20Structure.png">
+  <img src="Repository%20Structure.png" alt="Swiggy-Food-Delivery-Analytics Repository Structure" width="900" />
+</a>
 
 ## Setup & Execution Steps
 **•	1. Provision Databases & Settings:** Create Swiggy_Staging and Swiggy in SQL Server, configure folder permissions for the SQL Server Agent account, and set Auto Close to False.
