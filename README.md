@@ -134,9 +134,7 @@ Populates Swiggy production tables and validates row counts using EXEC Prod_Reco
   - `AFTER INSERT`, `AFTER UPDATE`, and `AFTER DELETE` triggers.
   - Uses `SET NOCOUNT ON` to log data modifications.
 ## 6. Repository Structure & Getting Started**
-<a href="Repository%20Structure.png">
-  <img src="Repository%20Structure.png" alt="Swiggy-Food-Delivery-Analytics Repository Structure" width="900" />
-</a>
+
 
 ## Setup & Execution Steps
 **•	1. Provision Databases & Settings:** Create Swiggy_Staging and Swiggy in SQL Server, configure folder permissions for the SQL Server Agent account, and set Auto Close to False.
