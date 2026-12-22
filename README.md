@@ -33,9 +33,7 @@ The diagrams below present the end-to-end ETL pipeline first, followed by the pr
 
 ### 1.2 Production Snowflake Relationship Model (ERD)
 
-<a href="Production%20Snowflake%20Relationship%20Model%20%28ERD%29.png">
-  <img src="Production%20Snowflake%20Relationship%20Model%20%28ERD%29.png" alt="Production Snowflake Relationship Model ERD" width="900" />
-</a>
+<a href="Docs/Production%20Snowflake%20Relationship%20Model%20%28ERD%29.png">   <img src="Docs/Production%20Snowflake%20Relationship%20Model%20%28ERD%29.png" alt="Production Snowflake Relationship Model ERD" width="900" /> </a>
 
 - **Overview:** Production Snowflake ERD showing `Fact_Orders` and `Fact_Order_Items` connected to normalized core dimensions and sub-dimensions.
 
