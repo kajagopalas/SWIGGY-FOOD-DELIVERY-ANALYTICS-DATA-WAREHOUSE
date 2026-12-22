@@ -25,9 +25,8 @@ The diagrams below present the end-to-end ETL pipeline first, followed by the pr
 
 ### 1.1 End-to-End ETL Pipeline Architecture
 
-<a href="Docs/Swiggy_ETL_Pipeline_Staging_And_Prod_Tables.png">
-  <img src="Docs/Swiggy_ETL_Pipeline_Staging_And_Prod_Tables.png"
-       alt="End-to-End ETL Pipeline Architecture" width="900" />
+<a href="Docs/End-to-End%20ETL%20Pipeline%20Architecture.png">
+  <img src="Docs/End-to-End%20ETL%20Pipeline%20Architecture.png" alt="End-to-End ETL Pipeline Architecture" width="900" />
 </a>
 
 - **Overview:** 5-stage automated data pipeline from source CSV files through SQL Server Agent, `Swiggy_Staging`, and `MERGE` upserts into `Swiggy`.
