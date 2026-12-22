@@ -157,4 +157,6 @@ Populates Swiggy production tables and validates row counts using EXEC Prod_Reco
   - Execute queries in `SWIGGY FOOD DELIVERY ANALYTICS.txt` across Tiers 1–4.
   - Cover reporting, unit economics, and data-quality checks.
 ## Quick Troubleshooting (SSMS TS.docx)
-**•	Error 26 (Server/Instance Not Found):** Confirm SQL Server and SQL Server Agent services are running in services.msc and that TCP/IP is enabled in SQL Server Configuration Manager.
+- **Error 26 (Server/Instance Not Found)**
+  - Confirm SQL Server and SQL Server Agent services are running in `services.msc`.
+  - Verify that TCP/IP is enabled in SQL Server Configuration Manager.
