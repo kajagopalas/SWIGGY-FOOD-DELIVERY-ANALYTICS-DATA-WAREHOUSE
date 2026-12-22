@@ -81,9 +81,17 @@ Validates staging counts (EXEC Staging_Records) and runs ordered T-SQL MERGE sta
 Populates Swiggy production tables and validates row counts using EXEC Prod_Records.
 
 ## Operational & Reliability Guardrails
-**•** Service Account Permissions: BULK INSERT runs under the SQL Server / Agent account context (such as SQLAgent$SQLDEV) and requires Read & Execute access to the source CSV folder.
-**•** Database Option Tuning: Auto Close is set to False on Swiggy to avoid repeated database close/reopen overhead across scheduled jobs and queries.
-**•** Idempotency & Data Quality Audits: MERGE upserts support repeatable loads, while reconciliation and orphan-key audit queries verify financial math and relational integrity.
+- **Service Account Permissions**
+  - `BULK INSERT` runs under the SQL Server / Agent account context (such as `SQLAgent$SQLDEV`).
+  - Requires Read & Execute access to the source CSV folder.
+
+- **Database Option Tuning**
+  - `Auto Close` is set to `False` on `Swiggy`.
+  - Avoids repeated database close/reopen overhead across scheduled jobs and queries.
+
+- **Idempotency & Data Quality Audits**
+  - `MERGE` upserts support repeatable loads.
+  - Reconciliation and orphan-key audit queries verify financial math and relational integrity.
 
 ## 5. SQL Analytics, Views, Procedures & Triggers
 **5.1 Progressive Analytical Query Suite (120 Queries — Tiers 1 to 4)**
