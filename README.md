@@ -39,8 +39,8 @@ The diagrams below present the end-to-end ETL pipeline first, followed by the pr
 
 ### 1.3 Staging Snowflake Relationship Model (ERD)
 
-<a href="Staging%20Snowflake%20Relationship%20Model%20%28ERD%29.png">
-  <img src="Staging%20Snowflake%20Relationship%20Model%20%28ERD%29.png" alt="Staging Snowflake Relationship Model ERD" width="900" />
+<a href="Docs/Staging%20Snowflake%20Relationship%20Model%20%28ERD%29.png">
+  <img src="Docs/Staging%20Snowflake%20Relationship%20Model%20%28ERD%29.png" alt="Staging Snowflake Relationship Model ERD" width="900" />
 </a>
 
 - **Overview:** `Swiggy_Staging` schema ERD detailing all 14 `_Stg` tables with exact SQL column data types, lengths, and precisions.
