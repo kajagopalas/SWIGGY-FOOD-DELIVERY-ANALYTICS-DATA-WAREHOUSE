@@ -140,9 +140,21 @@ Populates Swiggy production tables and validates row counts using EXEC Prod_Reco
 
 
 ## Setup & Execution Steps
-**•	1. Provision Databases & Settings:** Create Swiggy_Staging and Swiggy in SQL Server, configure folder permissions for the SQL Server Agent account, and set Auto Close to False.
-**•	2. Deploy Schema & Objects:** Create the 14 staging and 14 production tables, then deploy scripts from Views/, Stored_Procedures/, and Triggers/.
-**•	3. Run ETL & Validate:** Execute the SQL Server Agent schedule/job to delete staging, BULK INSERT CSVs, and MERGE into Swiggy.
-**•	4. Run Analytical & Audit Queries:** Execute queries in SWIGGY FOOD DELIVERY ANALYTICS.txt across Tiers 1–4 for reporting, unit economics, and data-quality checks.
+
+- **1. Provision Databases & Settings**
+  - Create `Swiggy_Staging` and `Swiggy` in SQL Server.
+  - Configure folder permissions for the SQL Server Agent account and set `Auto Close` to `False`.
+
+- **2. Deploy Schema & Objects**
+  - Create the 14 staging and 14 production tables.
+  - Deploy scripts from `Views/`, `Stored_Procedures/`, and `Triggers/`.
+
+- **3. Run ETL & Validate**
+  - Execute the SQL Server Agent schedule/job to delete staging rows.
+  - Run `BULK INSERT` on CSVs and `MERGE` into `Swiggy`.
+
+- **4. Run Analytical & Audit Queries**
+  - Execute queries in `SWIGGY FOOD DELIVERY ANALYTICS.txt` across Tiers 1–4.
+  - Cover reporting, unit economics, and data-quality checks.
 ## Quick Troubleshooting (SSMS TS.docx)
 **•	Error 26 (Server/Instance Not Found):** Confirm SQL Server and SQL Server Agent services are running in services.msc and that TCP/IP is enabled in SQL Server Configuration Manager.
