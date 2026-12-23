@@ -1,0 +1,19 @@
+USE [Swiggy]
+
+ALTER Proc [dbo].[Prod_Records] as Begin
+SELECT
+    (SELECT COUNT(*) FROM Dim_Date)            AS Dim_Date,
+    (SELECT COUNT(*) FROM Dim_Payment_Method)  AS Dim_Payment_Method,
+    (SELECT COUNT(*) FROM Dim_Membership)      AS Dim_Membership,
+    (SELECT COUNT(*) FROM Dim_Vehicle_Type)    AS Dim_Vehicle_Type,
+    (SELECT COUNT(*) FROM Dim_Cuisine)         AS Dim_Cuisine,
+    (SELECT COUNT(*) FROM Dim_Category)        AS Dim_Category,
+    (SELECT COUNT(*) FROM Dim_City)            AS Dim_City,
+    (SELECT COUNT(*) FROM Dim_Zone)            AS Dim_Zone,
+    (SELECT COUNT(*) FROM Dim_Restaurant)      AS Dim_Restaurant,
+    (SELECT COUNT(*) FROM Dim_Menu_Item)       AS Dim_Menu_Item,
+    (SELECT COUNT(*) FROM Dim_Customer)        AS Dim_Customer,
+    (SELECT COUNT(*) FROM Dim_Delivery_Partner) AS Dim_Delivery_Partner,
+    (SELECT COUNT(*) FROM Fact_Orders)         AS Fact_Orders,
+    (SELECT COUNT(*) FROM Fact_Order_Items)    AS Fact_Order_Items;
+	End

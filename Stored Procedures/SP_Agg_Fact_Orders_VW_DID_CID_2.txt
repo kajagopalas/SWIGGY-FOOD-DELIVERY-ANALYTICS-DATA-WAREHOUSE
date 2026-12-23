@@ -1,0 +1,8 @@
+USE [Swiggy]
+
+Create Proc [dbo].[SP_Agg_Fact_Orders_VW_DID_CID_2] (@Date_ID Varchar(10),
+@Customer_ID Varchar(10))
+as Begin
+Select * from Agg_Fact_Orders_VW
+Where Date_ID = @Date_ID and Customer_ID = @Customer_ID
+End;

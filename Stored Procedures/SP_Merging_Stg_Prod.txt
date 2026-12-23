@@ -1,0 +1,20 @@
+USE [Swiggy_Staging]
+
+Create Proc [dbo].[Merging_Stg_Prod] as 
+Begin
+Exec Merge_Dim_Category_Stg_To_Dim_Category;
+Exec Merge_Dim_City_Stg_To_Dim_City;
+Exec Merge_Dim_Cuisine_Stg_To_Dim_Cuisine;
+Exec Merge_Dim_Date_Stg_To_Dim_Date;
+Exec Merge_Dim_Payment_Method_Stg_To_Dim_Payment_Method;
+Exec Merge_Dim_Vehicle_Type_Stg_To_Dim_Vehicle_Type;
+Exec Merge_Dim_Membership_Stg_To_Dim_Membership;
+Exec Merge_Dim_Zone_Stg_To_Dim_Zone;
+Exec Merge_Dim_Customer_Stg_To_Dim_Customer;
+Exec Merge_Dim_Delivery_Partner_Stg_To_Dim_Delivery_Partner;
+Exec Merge_Dim_Restaurant_Stg_To_Dim_Restaurant;
+Exec Merge_Dim_Menu_Item_Stg_To_Dim_Menu_Item;
+Exec Merge_Fact_Orders_Stg_To_Fact_Orders;
+Exec Merge_Fact_Order_Items_Stg_To_Fact_Order_Items;
+End
+GO

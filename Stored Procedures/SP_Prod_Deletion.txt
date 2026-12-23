@@ -1,0 +1,21 @@
+USE [Swiggy_Staging]
+
+
+Create Proc [dbo].[Prod_Deletion] as
+Begin
+Delete From swiggy.dbo.Fact_Order_Items;
+Delete From swiggy.dbo.Fact_Orders;
+Delete From swiggy.dbo.Dim_Customer;
+Delete From swiggy.dbo.Dim_Delivery_Partner;
+Delete From swiggy.dbo.Dim_Menu_Item;
+Delete From swiggy.dbo.Dim_Date;
+Delete From swiggy.dbo.Dim_Payment_Method;
+Delete From swiggy.dbo.Dim_Membership;
+Delete From swiggy.dbo.Dim_Vehicle_Type;
+Delete From swiggy.dbo.Dim_Category;
+Delete From swiggy.dbo.Dim_Restaurant;
+Delete From swiggy.dbo.Dim_Cuisine;
+Delete From swiggy.dbo.Dim_Zone;
+Delete From swiggy.dbo.Dim_City;
+End
+GO

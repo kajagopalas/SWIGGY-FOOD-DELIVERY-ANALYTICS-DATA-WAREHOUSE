@@ -1,0 +1,14 @@
+USE [Swiggy]
+
+ALTER Proc [dbo].[SP_Agg_Fact_Orders_VW_DID_CID] (
+@Date_ID Varchar(10),
+@Customer_ID Varchar(10),
+@DID Varchar(10) Out,
+@CID Varchar(10) Out,
+@GFA decimal(38,2) Out,
+@NOA Decimal(38,2) Out)
+as
+Begin
+Select @DID=Date_ID,@CID=Customer_ID,@GFA=Gross_Food_Amount,@NOA=Net_Order_Amount from Agg_Fact_Orders_VW
+where Date_ID=@Date_ID and Customer_ID = @Customer_ID
+End;

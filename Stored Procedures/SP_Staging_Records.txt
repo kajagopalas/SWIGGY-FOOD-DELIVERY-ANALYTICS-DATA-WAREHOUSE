@@ -1,0 +1,20 @@
+USE [Swiggy_Staging]
+
+Create Proc [dbo].[Staging_Records] as
+Begin
+SELECT
+    (SELECT COUNT(*) FROM Dim_Date_Stg)            AS Dim_Date_Stg,
+    (SELECT COUNT(*) FROM Dim_Payment_Method_Stg)  AS Dim_Payment_Method_Stg,
+    (SELECT COUNT(*) FROM Dim_Membership_Stg)      AS Dim_Membership_Stg,
+    (SELECT COUNT(*) FROM Dim_Vehicle_Type_Stg)    AS Dim_Vehicle_Type_Stg,
+    (SELECT COUNT(*) FROM Dim_Cuisine_Stg)         AS Dim_Cuisine_Stg,
+    (SELECT COUNT(*) FROM Dim_Category_Stg)        AS Dim_Category_Stg,
+    (SELECT COUNT(*) FROM Dim_City_Stg)            AS Dim_City_Stg,
+    (SELECT COUNT(*) FROM Dim_Zone_Stg)            AS Dim_Zone_Stg,
+    (SELECT COUNT(*) FROM Dim_Restaurant_Stg)      AS Dim_Restaurant_Stg,
+    (SELECT COUNT(*) FROM Dim_Menu_Item_Stg)       AS Dim_Menu_Item_Stg,
+    (SELECT COUNT(*) FROM Dim_Customer_Stg)        AS Dim_Customer_Stg,
+    (SELECT COUNT(*) FROM Dim_Delivery_Partner_Stg) AS Dim_Delivery_Partner_Stg,
+    (SELECT COUNT(*) FROM Fact_Orders_Stg)         AS Fact_Orders_Stg,
+    (SELECT COUNT(*) FROM Fact_Order_Items_Stg)    AS Fact_Order_Items_Stg;
+	End

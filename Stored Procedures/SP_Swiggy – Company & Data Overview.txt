@@ -1,0 +1,21 @@
+USE [Swiggy]
+
+Create Proc [dbo].[Swiggy – Company & Data Overview] as Begin
+Print('What Swiggy Is: Founded in 2014 and headquartered in Bengaluru, India, Swiggy is a leading on-demand convenience and food-delivery platform connecting millions of customers with restaurant partners and delivery executives across hundreds of Indian cities.
+
+Core Business Verticals:
+
+Swiggy Food: Online restaurant discovery, ordering, and hyperlocal food delivery.
+
+Swiggy Instamart: Quick-commerce grocery and daily essentials delivery within minutes.
+
+Swiggy Dineout & Genie: Restaurant table reservations/dining deals and hyperlocal parcel pick-up/drop services.
+
+Key Data Entities in a Swiggy Database (Swiggy_Staging):
+
+Dimensions: Customers, Restaurants, Menu Items, Cuisines, Categories, Cities, Zones, Delivery Partners, Vehicle Types, Payment Methods, Memberships, and Dates.
+
+Facts: Order Headers (Fact_Orders) and Line-Item Details (Fact_Order_Items), tracking order statuses, pricing, timestamps, and delivery performance.
+
+Role of Stored Procedures in Swiggys Data Pipeline: Stored procedures automate ETL workflows—validating raw staging records, removing duplicates, loading cleaned data into Dimension and Fact tables, updating order statuses, and generating daily city-wise KPI reports')
+End
