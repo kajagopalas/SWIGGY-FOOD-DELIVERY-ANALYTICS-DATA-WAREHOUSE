@@ -1,0 +1,21 @@
+zone_id,zone_name,city_id,pincode,is_high_demand_zone
+1,Koramangala,1,560034,True
+2,Indiranagar,1,560038,True
+3,Gachibowli,2,500032,True
+4,Banjara Hills,2,500034,True
+5,Andheri West,3,400053,True
+6,Bandra West,3,400050,True
+7,Connaught Place,4,110001,True
+8,Hauz Khas,4,110016,True
+9,T. Nagar,5,600017,True
+10,Adyar,5,600020,False
+11,Koregaon Park,6,411001,True
+12,Hinjewadi,6,411057,True
+13,Salt Lake,7,700091,False
+14,Park Street,7,700016,True
+15,Navrangpura,8,380009,False
+16,Malviya Nagar,9,302017,False
+17,Gomti Nagar,10,226010,False
+18,Sector 17,11,160017,False
+19,Edappally,12,682024,False
+20,Vijay Nagar,13,452010,False

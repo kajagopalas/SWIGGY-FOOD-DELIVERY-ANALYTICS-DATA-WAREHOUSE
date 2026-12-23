@@ -1,0 +1,21 @@
+menu_item_id,item_name,restaurant_id,category_id,is_veg,base_price
+1,Paneer Tikka,1,1,True,260
+2,Hyderabadi Chicken Dum Biryani,2,3,False,340
+3,All American Cheese Burger,3,8,False,290
+4,Veg Hakka Noodles,4,5,True,220
+5,Arrabbiata Penne Pasta,5,7,True,310
+6,Amritsari Murgh Makhani,6,2,False,360
+7,Death By Chocolate Sundae,7,18,True,240
+8,Ginger Cardamom Chai Flask,8,11,True,160
+9,Mutton Seekh Kebab,9,13,False,390
+10,Pani Puri & Dahi Bhalla Combo,10,14,True,140
+11,Peri Peri Chicken Protein Bowl,11,15,False,280
+12,Herb Grilled Cottage Cheese Steak,12,16,True,410
+13,Red Velvet Cupcake Box,13,10,True,250
+14,Tender Coconut Ice Cream Tub,14,18,True,320
+15,Andhra Chilli Chicken,15,1,False,310
+16,Kolkata Fish Fry,16,1,False,350
+17,Dal Baati Churma Thali,17,19,True,380
+18,Malabar Prawn Curry,18,2,False,450
+19,Kung Pao Chicken,19,2,False,330
+20,Crunchy Bean Taco Trio,20,20,True,210

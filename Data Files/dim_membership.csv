@@ -1,0 +1,21 @@
+membership_id,tier_name,subscription_fee,extra_discount_pct,free_delivery_limit
+1,Regular,0,0.0,0
+2,Swiggy One Lite - 1M,99,10.0,10
+3,Swiggy One Lite - 3M,199,10.0,25
+4,Swiggy One - 1M,149,15.0,999
+5,Swiggy One - 3M,349,15.0,999
+6,Swiggy One - 12M,899,20.0,999
+7,Swiggy One BLCK,1499,25.0,999
+8,Corporate Gold,0,15.0,50
+9,Student Pass,49,10.0,15
+10,HDFC Co-Brand Free,0,15.0,999
+11,Axis Privilege,0,15.0,999
+12,Weekend Saver Pass,29,5.0,8
+13,Instamart + Food Combo,249,15.0,999
+14,Family Plan,599,20.0,999
+15,New User Trial,1,15.0,5
+16,Winback 30-Day Pass,19,10.0,10
+17,Super Saver Pack,79,8.0,12
+18,VIP Concierge,2499,30.0,999
+19,Partner Employee,0,20.0,999
+20,Swiggy One - 6M,599,18.0,999

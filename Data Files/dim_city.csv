@@ -1,0 +1,21 @@
+city_id,city_name,state,region
+1,Bengaluru,Karnataka,South
+2,Hyderabad,Telangana,South
+3,Mumbai,Maharashtra,West
+4,Delhi,Delhi NCR,North
+5,Chennai,Tamil Nadu,South
+6,Pune,Maharashtra,West
+7,Kolkata,West Bengal,East
+8,Ahmedabad,Gujarat,West
+9,Jaipur,Rajasthan,North
+10,Lucknow,Uttar Pradesh,North
+11,Chandigarh,Chandigarh,North
+12,Kochi,Kerala,South
+13,Indore,Madhya Pradesh,Central
+14,Coimbatore,Tamil Nadu,South
+15,Visakhapatnam,Andhra Pradesh,South
+16,Nagpur,Maharashtra,Central
+17,Surat,Gujarat,West
+18,Bhopal,Madhya Pradesh,Central
+19,Patna,Bihar,East
+20,Guwahati,Assam,North-East

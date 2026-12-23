@@ -1,0 +1,21 @@
+payment_method_id,method_name,payment_category,provider_type,gateway_fee_pct
+1,Google Pay,UPI,Third-Party App,0.0
+2,PhonePe,UPI,Third-Party App,0.0
+3,Paytm UPI,UPI,Third-Party App,0.0
+4,Swiggy UPI,UPI,In-House,0.0
+5,CRED UPI,UPI,Third-Party App,0.0
+6,Amazon Pay UPI,UPI,Third-Party App,0.0
+7,HDFC Swiggy Credit Card,Credit Card,Co-Branded,1.5
+8,ICICI Credit Card,Credit Card,Bank,1.8
+9,SBI Credit Card,Credit Card,Bank,1.8
+10,Axis Bank Credit Card,Credit Card,Bank,1.8
+11,Amex Credit Card,Credit Card,Bank,2.5
+12,HDFC Debit Card,Debit Card,Bank,0.9
+13,SBI Debit Card,Debit Card,Bank,0.9
+14,Swiggy Money Wallet,Wallet,In-House,0.0
+15,Amazon Pay Balance,Wallet,Third-Party Wallet,1.2
+16,Paytm Wallet,Wallet,Third-Party Wallet,1.2
+17,Simpl Pay Later,BNPL,Pay Later,1.5
+18,LazyPay,BNPL,Pay Later,1.5
+19,HDFC NetBanking,NetBanking,Bank,1.0
+20,Cash on Delivery,COD,Offline,0.0

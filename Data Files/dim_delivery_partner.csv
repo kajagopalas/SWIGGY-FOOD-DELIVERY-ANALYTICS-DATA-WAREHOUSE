@@ -1,0 +1,21 @@
+delivery_partner_id,partner_name,zone_id,vehicle_type_id,partner_rating,joining_date,is_active
+1,Suresh Kumar,1,1,4.28,2023-09-08,True
+2,Ramesh Babu,2,2,4.93,2024-06-02,True
+3,Manoj Tiwari,3,3,4.63,2024-05-18,True
+4,Deepak Yadav,4,4,4.71,2025-02-08,True
+5,Sanjay Patil,5,5,4.87,2024-02-26,True
+6,Prakash Raj,6,6,4.65,2023-07-15,True
+7,Amit Verma,7,7,4.36,2025-06-17,True
+8,Vijay Sethi,8,8,4.19,2024-09-13,True
+9,Harish Gowda,9,9,4.5,2024-12-01,True
+10,Naveen Reddy,10,10,4.29,2023-10-06,True
+11,Sunil Shetty,11,11,4.47,2024-06-22,True
+12,Dinesh Karthik,12,12,4.88,2023-08-20,True
+13,Ganesh Murthy,13,13,4.39,2024-12-17,True
+14,Kiran Bedi,14,14,4.21,2024-03-27,True
+15,Lokesh Nath,15,15,4.41,2025-03-05,True
+16,Maheshwari S,16,16,4.9,2025-02-23,True
+17,Raju Bhai,17,17,4.34,2024-06-05,True
+18,Imran Khan,18,18,4.67,2025-01-12,True
+19,Gurpreet Singh,19,19,4.1,2023-12-14,False
+20,Tapan Das,20,20,4.41,2025-05-22,True

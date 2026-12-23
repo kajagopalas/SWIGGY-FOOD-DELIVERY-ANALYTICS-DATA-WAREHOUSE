@@ -1,0 +1,21 @@
+vehicle_type_id,model_name,fuel_category,max_speed_kmph,per_km_allowance_inr
+1,Hero Splendor Plus,Petrol Bike,45,5.5
+2,Honda Activa 6G,Petrol Scooter,40,5.2
+3,TVS Jupiter,Petrol Scooter,40,5.2
+4,Bajaj Pulsar 125,Petrol Bike,50,6.0
+5,Ather 450X,Electric Scooter,45,3.0
+6,Ola S1 Pro,Electric Scooter,45,3.0
+7,TVS iQube,Electric Scooter,40,3.0
+8,Hero Electric Optima,Electric Scooter,35,2.8
+9,Yulu Miracle,E-Bike,25,2.0
+10,Hero Sprint Bicycle,Bicycle,18,1.5
+11,Firefox Road Runner,Bicycle,20,1.5
+12,Suzuki Access 125,Petrol Scooter,42,5.3
+13,Royal Enfield Classic,Petrol Bike,50,7.5
+14,Yamaha FZ-S,Petrol Bike,50,6.2
+15,Bajaj Chetak EV,Electric Scooter,40,3.1
+16,Bounce Infinity E1,Electric Scooter,38,2.9
+17,Honda Shine 125,Petrol Bike,48,5.4
+18,TVS XL100,Moped,35,4.2
+19,Hero Passion Pro,Petrol Bike,45,5.4
+20,Ultraviolette F77,Electric Bike,55,3.5

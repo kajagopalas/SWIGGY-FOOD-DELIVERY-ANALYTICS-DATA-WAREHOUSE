@@ -1,0 +1,21 @@
+category_id,category_name,meal_slot_preference
+1,Starters,All Day
+2,Main Course,All Day
+3,Biryani & Rice,All Day
+4,Breads,Breakfast
+5,Noodles & Fried Rice,Lunch
+6,Pizzas,Breakfast
+7,Pastas,Breakfast
+8,Burgers,Lunch
+9,Wraps & Rolls,Lunch
+10,Cakes & Pastries,Lunch
+11,Hot Beverages,Lunch
+12,Cold Beverages,All Day
+13,Kebabs,Snacks
+14,Chaats,Snacks
+15,Salads & Bowls,Lunch
+16,Steaks & Grills,Snacks
+17,Cookies & Brownies,Snacks
+18,Sundaes,Lunch
+19,Thalis,Snacks
+20,Tacos & Burritos,Breakfast

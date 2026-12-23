@@ -1,0 +1,21 @@
+customer_id,customer_name,email,phone,zone_id,membership_id,signup_date
+1,Aarav Sharma,aarav.sharma@example.com,989$58#22&3,10,3,7/28/2025
+2,Ananya Reddy,ananya.reddy@example.com,982@49$42#5,7,1,7/22/2024
+3,Rohan Patel,rohan.patel@example.com,981&33@56$7,9,5,10/27/2025
+4,Priya Nair,priya.nair@example.com,984#69&13@7,7,14,7/12/2025
+5,Vikram Verma,vikram.verma@example.com,984$28#68&7,9,7,3/5/2025
+6,Sneha Iyer,sneha.iyer@example.com,983@99$58#7,8,9,8/13/2024
+7,Karthik Gupta,karthik.gupta@example.com,982&87@28$3,12,15,4/4/2025
+8,Divya Rao,divya.rao@example.com,982#37&56@5,2,15,8/26/2025
+9,Rahul Das,rahul.das@example.com,988$31#97&7,1,10,10/11/2024
+10,Meera Joshi,meera.joshi@example.com,982@16$68#6,16,13,1/7/2024
+11,Siddharth Menon,siddharth.menon@example.com,988&92@54$4,5,19,6/12/2024
+12,Pooja Kulkarni,pooja.kulkarni@example.com,986#66&29@2,3,7,3/8/2025
+13,Aditya Singh,aditya.singh@example.com,981$42#65&7,12,17,12/14/2024
+14,Neha Chopra,neha.chopra@example.com,981@39$99#2,8,20,10/11/2024
+15,Arjun Bhat,arjun.bhat@example.com,982&25@75$4,3,4,6/8/2024
+16,Kavya Mukherjee,kavya.mukherjee@example.com,983#93&45@0,1,5,8/8/2024
+17,Nikhil Malhotra,nikhil.malhotra@example.com,984$12#27&1,3,7,12/10/2024
+18,Shreya Pillai,shreya.pillai@example.com,987@78$27#5,5,13,4/14/2024
+19,Varun Agarwal,varun.agarwal@example.com,989&08@01$4,15,15,4/4/2024
+20,Ishita Desai,ishita.desai@example.com,981#35&61@5,14,11,1/24/2025

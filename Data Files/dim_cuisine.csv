@@ -1,0 +1,21 @@
+cuisine_id,cuisine_name,is_veg_friendly,avg_prep_time_mins
+1,North Indian,True,18
+2,South Indian,True,31
+3,Hyderabadi Biryani,False,26
+4,Chinese,True,22
+5,Italian,True,19
+6,Fast Food,True,32
+7,Desserts,True,18
+8,Beverages,True,30
+9,Mughlai,False,34
+10,Street Food,True,22
+11,Healthy Food,True,22
+12,Continental,True,32
+13,Bakery,True,15
+14,Ice Cream,True,19
+15,Andhra,False,14
+16,Bengali,False,33
+17,Rajasthani,True,32
+18,Seafood,False,13
+19,Pan-Asian,True,23
+20,Mexican,True,17
