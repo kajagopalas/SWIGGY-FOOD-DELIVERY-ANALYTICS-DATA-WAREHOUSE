@@ -171,6 +171,5 @@ Staging ingestion and warehouse synchronization are automated using SQL Server A
   - Confirm SQL Server and SQL Server Agent services are running in `services.msc`.
   - Verify that TCP/IP is enabled in SQL Server Configuration Manager.
 
-### Disclaimer
-
-- **Personal Portfolio Project:** This repository is built solely with **synthetic/simulated data** for learning and demonstration purposes. It is **not affiliated with, sponsored by, or endorsed by Swiggy**.
+> [!IMPORTANT]
+> **Disclaimer — Personal Portfolio Project:** This repository is built solely with **synthetic/simulated data** for learning and demonstration purposes. It is **not affiliated with, sponsored by, or endorsed by Swiggy**.
